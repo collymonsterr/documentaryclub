@@ -1226,13 +1226,23 @@ function Index() {
       </div>
       {browse === "tags" && !ytPage && (
         <nav aria-label="Tags" className="discovery-tags">
-          {TAGS.filter((t) => t.id !== "free-on-youtube").map((t) => (
+          {TAGS.filter((t) => t.id !== "free-on-youtube").flatMap((t) => [
             <Button key={t.id} asChild size="sm" variant={facet.tag === t.id ? "default" : "ghost"} aria-pressed={facet.tag === t.id}>
               <a href={pagePath({ tag: t.id }) ?? "/"} onClick={softClick(() => setBrowse({ tag: t.id }))}>
                 {t.label}
               </a>
-            </Button>
-          ))}
+            </Button>,
+            // The Documentary First guest picks sit beside Editor's Choice so the partner list is easy to find.
+            ...(t.id === "editors-choice"
+              ? [
+                  <Button key={DF_ID} asChild size="sm" variant="ghost">
+                    <a href={pagePath({ pick: DF_ID }) ?? "/"} onClick={softClick(() => browseFrom({ pick: DF_ID }))}>
+                      Documentary First picks
+                    </a>
+                  </Button>,
+                ]
+              : []),
+          ])}
           <Button asChild size="sm" variant="ghost" className="text-primary">
             <Link to="/best">All lists →</Link>
           </Button>
