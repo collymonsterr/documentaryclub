@@ -1,26 +1,42 @@
-# Documentaryclub
+# Documentary Club
 
-Build a polished mobile-first interactive documentary discovery website called Documentary Club. Curated 2022-2026 award-winning documentary films, emphasizing extraordinary true stories, survival, adventure, human psychology, obscure fascinating subjects rather than AI/tech or celebrity. Include Beyond Utopia, Fire of Love, The Remarkable Life of Ibelin, Skywalkers A Love Story, 20 Days in Mariupol, The Eternal Memory, The Territory, Daughters, Sugarcane, Four Daughters, The Pez Outlaw, The Perfect Neighbor, The Contestant, The Mission, The Greatest Night in Pop, The Volcano Rescue from Whakaari, Fantastic Fungi (exception older). Beautiful cinematic Netflix-like card carousel with poster art, synopsis, year, awards, genre, duration where verified, and Watch Trailer action linking to verified official YouTube trailer (search YouTube fallback if no verified URL, never fake video IDs). Swipe/keyboard next and previous, filter categories, shortlist favorites and watched with localStorage, easy links to find streaming availability in Ireland via JustWatch search, no invented awards or ratings, tasteful dark UI, responsive. Start with curated data and make fully usable without sign-in.
+**[documentaryclub.fyi](https://documentaryclub.fyi)** — a curated documentary discovery site.
 
-This project was built with [Lovable](https://lovable.dev).
+Documentary Club helps you find extraordinary true stories: survival, adventure, human psychology, and lesser-known films, rather than celebrity or tech docs. The catalogue is hand-curated. Awards, trailers and identities are verified before a title goes live; nothing is invented.
 
-**Live app**: https://documentaryclub.lovable.app
+You can browse by category, tag, director, award and decade, watch official trailers, shortlist films, and see where a title is streaming in Ireland, the UK or the US. The site works fully without an account. Optional Google sign-in syncs Saved and Watched across devices.
 
-## Build with Lovable
+Built by [Colin Fitzpatrick](https://colinfitzpatrick.io) with [Lovable](https://lovable.dev).
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0a664d3a-65d9-43f6-9549-8ea0ef11bc3e).
+## What I built
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- The product and editorial catalogue, including awards, tags and director pages
+- Discovery features: filters, shortlists, "more like this", Coming Soon, and Free on YouTube
+- Streaming availability snapshots (via TMDB / JustWatch) and trailer checks
+- Optional account sync, a newsletter signup, and an installable PWA
+- The live site at [documentaryclub.fyi](https://documentaryclub.fyi)
 
-## Development
+## Stack
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- React 19, TypeScript, Vite and TanStack Start / Router
+- Tailwind CSS
+- Firebase (optional sign-in and Saved / Watched sync)
+- Lovable for the build-and-publish workflow
+- Catalogue and enrichment scripts for TMDB, trailers, YouTube and streaming data
+
+## Local development
+
+You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
+git clone https://github.com/collymonsterr/documentaryclub.git
+cd documentaryclub
 npm i
 npm run dev
 ```
+
+The project is connected to Lovable. Commits on the default branch sync back to the editor, so leave published history intact (no force-push or rebase of already-pushed commits).
+
+## License
+
+All rights reserved.
