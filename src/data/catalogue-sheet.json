@@ -613,5 +613,6 @@
 {"id":"unknown-killer-robots","title":"Unknown: Killer Robots","year":2023,"format":"Film","category":"Tech","director":"Jesse Sweet","moods":["Gripping"],"tags":["ai","netflix-original"],"tmdbId":1128718,"imdbId":"tt27837442"},
 {"id":"another-body","title":"Another Body","year":2023,"format":"Film","category":"Tech","director":"Sophie Compton, Reuben Hamlyn","moods":["Infuriating"],"tags":["ai","internet-culture"],"tmdbId":1031143,"imdbId":"tt22464734"},
 {"id":"deepfaking-sam-altman","title":"Deepfaking Sam Altman","year":2026,"format":"Film","category":"Tech","director":"Adam Bhala Lough","moods":["Gloriously weird"],"tags":["ai","presenter-led"],"tmdbId":1422639,"imdbId":"tt35521047"},
-{"id":"eternal-you","title":"Eternal You","year":2024,"format":"Film","category":"Tech","director":"Moritz Riesewick, Hans Block","moods":["Gloriously weird"],"tags":["ai"],"tmdbId":1214502,"imdbId":"tt30320493"}
+{"id":"eternal-you","title":"Eternal You","year":2024,"format":"Film","category":"Tech","director":"Moritz Riesewick, Hans Block","moods":["Gloriously weird"],"tags":["ai"],"tmdbId":1214502,"imdbId":"tt30320493"},
+{"id":"you-can-see-everything","title":"You Can See Everything","year":2026,"format":"Film","category":"Scams","director":"Nathan Fielder, Lance Oppenheim","moods":["Gloriously weird"],"tags":["startups"],"tmdbId":1765072,"imdbId":"tt45368240"}
 ]
