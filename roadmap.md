@@ -1,21 +1,35 @@
-# Documentary Club core completion
-- [x] Consolidate the header, underline browse tabs and declutter Gallery cards; preserve existing controls.
-- [x] Fix Spotlight category selection to open the matching Gallery; desktop/mobile search, filters, saving and navigation verified.
-- [x] Preserve all 17 films, compact browsing and local tracking; defer Reddit and publishing.
-- [x] Complete conservative TMDB matching and independent server-only OMDb ratings/awards with seven-day caching.
-- [x] Verify 27 relevant tests; live saved-list persistence, filters, Gallery selection, keyboard/modal guards and desktop/mobile layout. Automated build clean; no browser runtime errors.
-- [x] Refreshed preview secret bindings; verified all 17 matched films, loaded Gallery/Spotlight posters and IMDb/Rotten Tomatoes ratings. Corrected The Pez Outlaw using its verified alternate director credit without changing curated data.
-- [x] Live coverage: 17/17 posters and both rating sources, 16/17 official trailers (Fantastic Fungi uses search fallback), 16/17 Irish provider records (The Pez Outlaw remains unknown). All 27 relevant tests pass; build clean; mobile photos/ratings, tracking reload, selection, filters and trailer modal checked.- [x] Imported approved 135-entry list (4 merged, 131 new, 148 total) with film/series identities, snapshot metadata, audit manifest, search, type filter, paged Gallery and live per-title Irish providers.
+# Documentary Club roadmap
 
-- [x] Second approved batch: 342 raw inputs (290 attachment + 52 inline) → 48 in-batch duplicates, 136 existing matches, 158 new (306 total). Up as one verified collection, Arts & Subcultures, secondary tags, Before 2000 era filter.
-- [x] Discovery polish: Gallery default with per-visit shuffle, Shortlist in toggle row, Filters popover, hover rating badges, deep links (?film/?q/?list=), Share button, /list catalogue page, trailer backfill (283/306).
-- [x] Taxonomy rework: strict 1-to-1 subject categories, always-wrapping category pills, era facet row (All/Recent/2020s/2010s/2000s/Pre-2000), Filters panel reduced to Type/Order/Watched/Shuffle, Top IMDb and Top RT sorts.
-- [x] Discovery update: evidence-led awards, editorial moods/picks, combined filters and shelves (minimum three titles). No unverified Reddit claims or catalogue-wide streaming filters.
-- [x] Promote Makers with prolific filmmakers and filmographies, preserving /directors. Existing verified director credits only; no invented presenters or portraits.
-- [x] Verify discovery, Saved/Watched, Spotlight return and mobile layout; no publishing or backend changes.
-- [x] /list page: one-sentence summaries, boxed category sections, sticky jump-link nav, AI-crawlable semantic HTML.
-- [x] Director links in Spotlight and /list open the gallery filtered to that filmmaker.
-- [x] YouTube trailer backfill via saved Google key: title-verified trailers only; 298/306 now have inline trailers (7 keep the search fallback).
-- [x] Batch 3 (Sex & Drugs, 56 inputs): 1 existing (Fantastic Fungi moved from Nature), 53 resolved, 2 pending (Guys and Dolls, Love Me — no TMDB record). Catalogue now 361; new sexdrugs category; 23 more trailers backfilled.
-- [x] Batch 4 (catalogue sheet, 458 rows): 353 existing updated (category/moods/tags/director/format), 97 new resolved, 8 removed; 16 categories, 7 moods, tags stored but not displayed.
-- [x] Filters panel cleanup: removed the Backup lists (Export/Import) row; subtle thin dark scrollbar on panels that still scroll.
+Last updated 9 Dec 2026. The site is live at [documentaryclub.fyi](https://documentaryclub.fyi) with 615 titles, 189 with awards and 104 free on YouTube.
+
+**Status: proposed.** These priorities come from the docs and the 9 Dec review. Colin to confirm or reorder them; nothing here is agreed until he does.
+
+## Next priorities (proposed)
+
+1. **Refresh streaming and Coming Soon data.** Both snapshots are from early November (`streaming-availability.json` checked 2 Nov, `coming-soon.json` 4 Nov), so some "coming soon" films are already out. Rerun `npm run streaming-availability` and `npm run coming-soon`, republish, then run `npm run indexnow`.
+2. **Make those refreshes monthly.** The scheduled task on the 1st only runs the YouTube check. Add the streaming and Coming Soon refreshes to it so the data can't go stale again.
+3. **Free YouTube links for the remaining 484 films.** Hark works through `docs/youtube-to-find.csv` in rank order (brief in `docs/youtube-to-find.md`). Each batch that comes back is verified with the API before it goes live.
+4. **Keep the weekly email going.** Only `docs/newsletter/issue-1.html` is in the repo. Write and send further issues from Editor's Choice, using the CSV and snapshot for any facts.
+
+## Monthly upkeep
+
+| Job | Command | Scheduled now? |
+|---|---|---|
+| Drop dead YouTube links | `npm run youtube -- check` | Yes, 1st of each month |
+| Streaming pages | `npm run streaming-availability` | No (priority 2) |
+| Coming Soon | `npm run coming-soon` | No (priority 2) |
+
+After any refresh: publish in Lovable, then run `npm run indexnow`.
+
+## Risks to keep in mind
+
+- **Stale data.** Streaming and Coming Soon pages show whatever the last snapshot said; until priority 2 is done, they depend on someone remembering to rerun them.
+- **/admin edits go straight to main.** Each save commits to the live branch. The CSV rules catch bad values, but a mistaken edit still reaches the site at the next publish, so check the site after a batch of admin edits.
+
+## Done
+
+Earlier work, newest first. The detailed history is in git.
+
+- **Dec 2026:** Documentary First guest picks page and film-page credits; first monthly YouTube check (3 links removed); README rewritten.
+- **Nov 2026:** Awards audit of every film against official lists (189 films now with awards); /admin Stats tab; SEO fixes; Coming Soon pages; Free on YouTube award-winners page.
+- **Before Nov 2026:** Catalogue grown from 17 films through four approved batches to 458, then to 615; TMDB/OMDb matching, trailers, director and award pages, streaming pages, optional Google sign-in, weekly email signup, Ko-fi tips and the installable web app.
